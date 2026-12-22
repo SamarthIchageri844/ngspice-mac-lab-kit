@@ -1,11 +1,12 @@
+
 import numpy as np
-from typing import Dict, Any, List, Tuple
+
 
 class NgspiceParser:
     """Parses ngspice wrdata output and simulation logs into structured numpy arrays."""
 
     @staticmethod
-    def parse_wrdata(file_content: str) -> Dict[str, np.ndarray]:
+    def parse_wrdata(file_content: str) -> dict[str, np.ndarray]:
         """
         Parses an ngspice wrdata export file.
         Format:
@@ -53,7 +54,7 @@ class NgspiceParser:
         return results
 
     @staticmethod
-    def extract_operating_point(stdout: str) -> Dict[str, float]:
+    def extract_operating_point(stdout: str) -> dict[str, float]:
         """Extracts operating point node voltages and branch currents from ngspice stdout."""
         op_data = {}
         in_op = False

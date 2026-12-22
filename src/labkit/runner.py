@@ -1,8 +1,9 @@
+import os
 import subprocess
 import tempfile
-import os
 from pathlib import Path
-from typing import Dict, Any, Optional
+from typing import Any
+
 
 class NgspiceRunner:
     """Executes ngspice netlists in batch mode with robust timeout and artifact handling."""
@@ -11,7 +12,7 @@ class NgspiceRunner:
         self.ngspice_path = ngspice_path
         self.timeout_sec = timeout_sec
 
-    def run_netlist(self, netlist_content: str, circuit_name: str = "circuit") -> Dict[str, Any]:
+    def run_netlist(self, netlist_content: str, circuit_name: str = "circuit") -> dict[str, Any]:
         """
         Runs an ngspice netlist string in batch mode.
         Returns a dict with success, stdout, stderr, returncode, and temp directory files.

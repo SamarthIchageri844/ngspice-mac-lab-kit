@@ -1,5 +1,5 @@
-import pytest
 from labkit.verifier import SpecVerifier
+
 
 def test_verify_spec_dc_voltage():
     spec = {

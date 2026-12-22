@@ -1,6 +1,7 @@
-import pytest
 import numpy as np
+
 from labkit.parser import NgspiceParser
+
 
 def test_parse_wrdata_real():
     content = """

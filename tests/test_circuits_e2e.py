@@ -1,6 +1,9 @@
-import pytest
 import subprocess
+
+import pytest
+
 from labkit.cli import CIRCUITS, run_circuit_cmd
+
 
 def check_ngspice_available():
     try:

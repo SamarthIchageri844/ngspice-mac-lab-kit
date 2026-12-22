@@ -1,8 +1,8 @@
-import uvicorn
-from fastapi import FastAPI, Form, UploadFile, File
-from fastapi.responses import HTMLResponse, FileResponse
-from pathlib import Path
 import json
+from pathlib import Path
+
+from fastapi import FastAPI, Form
+from fastapi.responses import FileResponse, HTMLResponse
 
 app = FastAPI(title="Analog EDA Lab Bench")
 
@@ -167,11 +167,12 @@ wrdata rc_ac.txt v(out)
 @app.post("/upload-circuit")
 @app.post("/simulate-custom")
 def simulate_custom(name: str = Form(...), netlist: str = Form(...)):
-    from labkit.runner import NgspiceRunner
-    from labkit.parser import NgspiceParser
-    from labkit.verifier import SpecVerifier
-    from labkit.plotter import CircuitPlotter
     import numpy as np
+
+    from labkit.parser import NgspiceParser
+    from labkit.plotter import CircuitPlotter
+    from labkit.runner import NgspiceRunner
+    from labkit.verifier import SpecVerifier
 
     # Clean name
     safe_name = "".join(c if c.isalnum() or c in "_-" else "_" for c in name)

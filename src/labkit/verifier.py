@@ -1,13 +1,13 @@
-import json
-from pathlib import Path
-from typing import Dict, Any, List, Tuple
+from typing import Any
+
 import numpy as np
+
 
 class SpecVerifier:
     """Verifies circuit simulation results against specification thresholds."""
 
     @staticmethod
-    def verify_spec(spec_data: Dict[str, Any], sim_results: Dict[str, Any], stdout: str = "") -> Dict[str, Any]:
+    def verify_spec(spec_data: dict[str, Any], sim_results: dict[str, Any], stdout: str = "") -> dict[str, Any]:
         checks = spec_data.get("checks", [])
         results = []
         overall_pass = True

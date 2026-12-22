@@ -2,12 +2,14 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from labkit.runner import NgspiceRunner
-from labkit.parser import NgspiceParser
-from labkit.verifier import SpecVerifier
-from labkit.plotter import CircuitPlotter
-import numpy as np
+
 import matplotlib
+import numpy as np
+
+from labkit.parser import NgspiceParser
+from labkit.plotter import CircuitPlotter
+from labkit.runner import NgspiceRunner
+from labkit.verifier import SpecVerifier
 
 CIRCUITS = [
     "rc_lowpass",
@@ -45,7 +47,7 @@ def run_circuit_cmd(circuit_name: str) -> bool:
         print(f"Simulation failed for {circuit_name}:\n{res['stderr']}")
         return False
 
-    print(f"Simulation completed successfully.")
+    print("Simulation completed successfully.")
 
     artifacts = res["artifacts"]
     sim_results = {}

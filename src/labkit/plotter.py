@@ -1,9 +1,11 @@
 import matplotlib
+
 matplotlib.use('Agg') # Headless backend
+from pathlib import Path
+
 import matplotlib.pyplot as plt
 import numpy as np
-from pathlib import Path
-from typing import Dict, Any, Optional
+
 
 class CircuitPlotter:
     """Generates publication-grade plots for AC Bode, transient waveforms, and DC sweeps."""
@@ -32,7 +34,7 @@ class CircuitPlotter:
         plt.close()
 
     @staticmethod
-    def plot_transient(time: np.ndarray, signals: Dict[str, np.ndarray], title: str, output_path: Path):
+    def plot_transient(time: np.ndarray, signals: dict[str, np.ndarray], title: str, output_path: Path):
         """Generates a clean transient waveform plot."""
         fig, ax = plt.subplots(figsize=(8, 4.5))
 
@@ -51,7 +53,7 @@ class CircuitPlotter:
         plt.close()
 
     @staticmethod
-    def plot_dc_sweep(sweep_var: np.ndarray, signals: Dict[str, np.ndarray], title: str, output_path: Path):
+    def plot_dc_sweep(sweep_var: np.ndarray, signals: dict[str, np.ndarray], title: str, output_path: Path):
         """Generates a DC sweep response plot."""
         fig, ax = plt.subplots(figsize=(8, 4.5))
 
