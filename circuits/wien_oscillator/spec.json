@@ -1,0 +1,12 @@
+{
+  "circuit": "wien_oscillator",
+  "checks": [
+    {
+      "metric": "dc_voltage",
+      "node": "voltage",
+      "target": 0.0,
+      "tolerance": 1.0,
+      "comparison": "any"
+    }
+  ]
+}

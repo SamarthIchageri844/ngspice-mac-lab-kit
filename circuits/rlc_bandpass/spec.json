@@ -1,0 +1,10 @@
+{
+  "circuit": "rlc_bandpass",
+  "checks": [
+    {
+      "metric": "cutoff_frequency",
+      "target": 159.15,
+      "tolerance": 0.50
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+* Active Lowpass Sallen-Key Filter
+V1 in 0 ac 1
+R1 in n1 10k
+R2 n1 n2 10k
+C1 n2 0 10n
+C2 n1 out 10n
+X1 0 n2 vcc vee out opamp_ideal
+.subckt opamp_ideal in_plus in_minus vcc vee out
+Rin in_plus in_minus 10Meg
+G1 0 out in_plus in_minus 100k
+Ro out 0 50
+.ends opamp_ideal
+.control
+ac dec 10 10 100k
+wrdata active_lowpass_ac.txt v(out)
+.endc
+.end

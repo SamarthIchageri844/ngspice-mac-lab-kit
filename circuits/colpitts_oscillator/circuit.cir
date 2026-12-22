@@ -1,0 +1,15 @@
+* Colpitts Oscillator Circuit
+Vcc vcc 0 dc 12
+L1 collector vcc 1m
+C1 base emitter 10n
+C2 emitter 0 10n
+R1 vcc base 33k
+R2 base 0 10k
+Re emitter 0 1k
+Q1 collector base emitter 0 q2n2222
+.model q2n2222 npn is=1e-14 bf=200
+.control
+tran 100ns 1ms
+wrdata colpitts_tran.txt v(collector)
+.endc
+.end

@@ -1,0 +1,17 @@
+* Wien Bridge Oscillator Benchmark
+
+Vcc vcc 0 DC 12
+Vee 0 vee DC 12
+V1 in_p 0 DC 0
+R_fb1 out node1 10k
+C_fb1 node1 in_p 10n
+R_fb2 node1 0 10k
+C_fb2 in_p 0 10n
+Rload node1 0 1k
+
+.tran 1u 1ms
+.control
+run
+wrdata wien_osc_tran.txt v(in_p)
+.endc
+.end

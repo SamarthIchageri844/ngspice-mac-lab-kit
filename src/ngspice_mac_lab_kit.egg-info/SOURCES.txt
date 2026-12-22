@@ -1,6 +1,7 @@
 pyproject.toml
 src/labkit/__init__.py
 src/labkit/cli.py
+src/labkit/dashboard.py
 src/labkit/parser.py
 src/labkit/plotter.py
 src/labkit/runner.py

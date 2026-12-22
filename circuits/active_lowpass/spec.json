@@ -1,0 +1,12 @@
+{
+  "circuit_name": "active_lowpass",
+  "description": "Sallen-Key Active Lowpass Filter with unity gain and sharp cutoff.",
+  "checks": [
+    {
+      "metric": "cutoff_frequency",
+      "target": 1591.5,
+      "tolerance": 0.2,
+      "operator": "approx"
+    }
+  ]
+}

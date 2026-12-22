@@ -14,7 +14,9 @@ CIRCUITS = [
     "voltage_divider_load",
     "diode_clipper",
     "bjt_ce_amp",
-    "opamp_inverting"
+    "opamp_inverting",
+    "rlc_bandpass",
+    "wien_oscillator"
 ]
 
 def get_circuits_dir() -> Path:
@@ -99,6 +101,10 @@ def main():
     run_parser.add_argument("circuit", choices=CIRCUITS)
 
     subparsers.add_parser("run-all", help="Run all benchmark circuits and verify specs")
+
+    dash_parser = subparsers.add_parser("dashboard", help="Launch interactive web dashboard")
+    dash_parser.add_argument("--port", type=int, default=8000, help="Port for dashboard")
+
     subparsers.add_parser("doctor", help="Check system dependencies (ngspice, python, numpy, matplotlib)")
 
     args = parser.parse_args()
@@ -117,6 +123,9 @@ def main():
             if not passed:
                 all_passed = False
         sys.exit(0 if all_passed else 1)
+    elif args.command == "dashboard":
+        from labkit.dashboard import start_dashboard
+        start_dashboard(args.port)
     elif args.command == "doctor":
         print("Running system doctor check...")
         import subprocess

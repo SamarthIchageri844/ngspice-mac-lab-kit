@@ -1,0 +1,13 @@
+{
+  "circuit_name": "colpitts_oscillator",
+  "description": "Colpitts LC Oscillator generating high-frequency sinusoidal waveforms.",
+  "checks": [
+    {
+      "metric": "dc_voltage",
+      "node": "voltage",
+      "target": 0.0,
+      "tolerance": 5.0,
+      "operator": "approx"
+    }
+  ]
+}

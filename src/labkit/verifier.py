@@ -41,17 +41,27 @@ class SpecVerifier:
                                     except ValueError:
                                         pass
                 if measured is not None:
+                    if hasattr(measured, "__len__") and not isinstance(measured, (str, bytes)):
+                        measured_val = float(measured[-1])
+                    elif hasattr(measured, "item"):
+                        try:
+                            measured_val = float(measured.item())
+                        except ValueError:
+                            measured_val = float(measured[0])
+                    else:
+                        measured_val = float(measured)
+
                     if op == "approx":
-                        diff = abs(measured - target)
+                        diff = abs(measured_val - target)
                         allowed = abs(target * tolerance) if target != 0 else tolerance
                         passed = diff <= allowed
-                        msg = f"Measured {measured:.4f} vs Target {target} (diff: {diff:.4f})"
+                        msg = f"Measured {measured_val:.4f} vs Target {target} (diff: {diff:.4f})"
                     elif op == "min":
-                        passed = measured >= target
-                        msg = f"Measured {measured:.4f} >= Target {target}"
+                        passed = measured_val >= target
+                        msg = f"Measured {measured_val:.4f} >= Target {target}"
                     elif op == "max":
-                        passed = measured <= target
-                        msg = f"Measured {measured:.4f} <= Target {target}"
+                        passed = measured_val <= target
+                        msg = f"Measured {measured_val:.4f} <= Target {target}"
             elif metric == "cutoff_frequency" or metric == "bandwidth_3db":
                 freqs = sim_results.get("freq")
                 mag = sim_results.get("magnitude")
@@ -88,7 +98,7 @@ class SpecVerifier:
             results.append({
                 "metric": metric,
                 "target": target,
-                "measured": measured,
+                "measured": float(measured_val) if 'measured_val' in locals() and measured_val is not None else (float(measured) if measured is not None else None),
                 "passed": passed,
                 "message": msg
             })
