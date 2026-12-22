@@ -1,0 +1,18 @@
+* BJT Common Emitter Amplifier
+Vcc vcc 0 dc 12
+Vin in 0 dc 0 ac 1 sin(0 0.01 1k)
+R1 vcc base 47k
+R2 base 0 10k
+Rc vcc collector 2.2k
+Re emitter 0 1k
+Q1 collector base emitter 0 q2n2222
+C1 in base 10u
+C2 collector out 10u
+Ce emitter 0 10u
+.model q2n2222 npn is=1e-14 bf=200 vaf=100
+.control
+op
+ac dec 10 10 100k
+wrdata bjt_ac.txt v(out) v(in)
+.endc
+.end

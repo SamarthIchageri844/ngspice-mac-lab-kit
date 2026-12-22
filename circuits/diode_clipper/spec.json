@@ -1,0 +1,12 @@
+{
+  "circuit_name": "diode_clipper",
+  "description": "Diode Clipper Circuit",
+  "checks": [
+    {
+      "metric": "clipping_level",
+      "target": 0.7,
+      "tolerance": 0.2,
+      "operator": "approx"
+    }
+  ]
+}

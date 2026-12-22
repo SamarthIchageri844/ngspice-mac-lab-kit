@@ -1,0 +1,17 @@
+* Inverting OpAmp Amplifier
+V1 in 0 dc 0 ac 1
+Vcc vcc 0 dc 15
+Vee 0 vee dc 15
+Rin in n1 10k
+Rf out n1 40k
+X1 0 n1 vcc vee out opamp
+.subckt opamp in_plus in_minus vcc vee out
+Rin in_plus in_minus 10Meg
+G1 0 out in_plus in_minus 100k
+Ro out 0 75
+.ends opamp
+.control
+ac dec 10 10 100k
+wrdata opamp_ac.txt v(out)
+.endc
+.end

@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ngspice-mac-lab-kit"
+version = "0.1.0"
+description = "Production-grade Python + ngspice analog circuit lab kit for macOS and Linux"
+readme = "README.md"
+authors = [{ name = "Analog/Mixed-Signal EDA Intern", email = "intern@neuroanalog.example" }]
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.24.0",
+    "matplotlib>=3.7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "ruff>=0.2.0",
+]
+
+[project.scripts]
+labkit = "labkit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["labkit*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

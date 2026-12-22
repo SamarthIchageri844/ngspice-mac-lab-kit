@@ -1,0 +1,11 @@
+* RC Lowpass Filter
+* Vin 0 ac 1 sin(0 1 1k)
+R1 in out 1.5915k
+C1 out 0 100n
+.control
+ac dec 10 10 100k
+wrdata rc_ac.txt v(out)
+tran 1us 2ms
+wrdata rc_tran.txt v(out) v(in)
+.endc
+.end

@@ -1,0 +1,10 @@
+* Diode Clipper Circuit
+V1 in 0 sin(0 5 1k)
+R1 in out 1k
+D1 0 out dmodel
+.model dmodel d is=1e-15 n=1
+.control
+tran 1us 2ms
+wrdata clipper_tran.txt v(out) v(in)
+.endc
+.end

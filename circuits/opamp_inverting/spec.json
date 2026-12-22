@@ -1,0 +1,12 @@
+{
+  "circuit_name": "opamp_inverting",
+  "description": "Inverting Op-Amp Amplifier with gain of -4 (12dB)",
+  "checks": [
+    {
+      "metric": "dc_gain",
+      "target": 12.0,
+      "tolerance": 0.2,
+      "operator": "approx"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "circuit_name": "bjt_ce_amp",
+  "description": "BJT Common Emitter Amplifier with AC gain spec",
+  "checks": [
+    {
+      "metric": "dc_gain",
+      "target": 5.0,
+      "tolerance": 0.5,
+      "operator": "approx"
+    }
+  ]
+}

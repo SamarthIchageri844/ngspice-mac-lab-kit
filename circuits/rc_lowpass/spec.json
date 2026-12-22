@@ -1,0 +1,12 @@
+{
+  "circuit_name": "rc_lowpass",
+  "description": "RC Lowpass Filter with 1kHz cutoff frequency",
+  "checks": [
+    {
+      "metric": "cutoff_frequency",
+      "target": 1000.0,
+      "tolerance": 0.15,
+      "operator": "approx"
+    }
+  ]
+}
