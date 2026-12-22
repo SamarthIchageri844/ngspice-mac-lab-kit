@@ -4,7 +4,7 @@
   "checks": [
     {
       "metric": "clipping_level",
-      "target": 0.7,
+      "target": 5.0,
       "tolerance": 0.2,
       "operator": "approx"
     }

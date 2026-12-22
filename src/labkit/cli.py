@@ -7,6 +7,7 @@ from labkit.parser import NgspiceParser
 from labkit.verifier import SpecVerifier
 from labkit.plotter import CircuitPlotter
 import numpy as np
+import matplotlib
 
 CIRCUITS = [
     "rc_lowpass",
@@ -17,10 +18,8 @@ CIRCUITS = [
 ]
 
 def get_circuits_dir() -> Path:
-    # Look relative to package or current working directory
     p = Path("circuits")
     if not p.exists():
-        # Fallback to package installed location or relative
         p = Path(__file__).resolve().parent.parent.parent / "circuits"
     return p
 
@@ -46,36 +45,32 @@ def run_circuit_cmd(circuit_name: str) -> bool:
 
     print(f"Simulation completed successfully.")
 
-    # Parse artifacts if any
     artifacts = res["artifacts"]
     sim_results = {}
 
-    # Process wrdata files
     for fname, content in artifacts.items():
         parsed = NgspiceParser.parse_wrdata(content)
         if "freq" in fname or "ac" in fname:
             if "sweep" in parsed:
                 sim_results["freq"] = parsed["sweep"]
             if "vec_1" in parsed:
-                sim_results["magnitude"] = 20 * np.log10(np.abs(parsed["vec_1"]))
+                sim_results["magnitude"] = 20 * np.log10(np.maximum(np.abs(parsed["vec_1"]), 1e-15))
             elif "vec_2" in parsed:
-                sim_results["magnitude"] = 20 * np.log10(np.abs(parsed["vec_2"]))
-        elif "tran" in fname or "tr" in fname:
+                sim_results["magnitude"] = 20 * np.log10(np.maximum(np.abs(parsed["vec_2"]), 1e-15))
+        elif "tran" in fname or "tr" in fname or "clipper" in fname:
             if "sweep" in parsed:
                 sim_results["time"] = parsed["sweep"]
             if "vec_1" in parsed:
-                sim_results["output_voltage"] = parsed["vec_1"]
-        elif "dc" in fname:
+                sim_results["voltage"] = parsed["vec_1"]
+        elif "op" in fname or "vdiv" in fname:
             if "sweep" in parsed:
                 sim_results["sweep"] = parsed["sweep"]
             if "vec_1" in parsed:
-                sim_results["voltage"] = parsed["vec_1"]
+                sim_results["v(out)"] = float(parsed["vec_1"][-1])
 
-    # Verify specs
     report = SpecVerifier.verify_spec(spec, sim_results, res["stdout"])
     print(json.dumps(report, indent=2))
 
-    # Generate plots if data is present
     out_dir = Path("build") / circuit_name
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -87,14 +82,10 @@ def run_circuit_cmd(circuit_name: str) -> bool:
                 tf = parsed.get("vec_2", parsed.get("vec_1"))
                 if tf is not None:
                     CircuitPlotter.plot_bode(freqs, tf, circuit_name, out_dir / "bode.png")
-            elif "tran" in fname:
+            elif "tran" in fname or "clipper" in fname:
                 t = parsed["sweep"]
                 sigs = {f"v{i}": v for i, (k, v) in enumerate(parsed.items()) if k != "sweep"}
                 CircuitPlotter.plot_transient(t, sigs, circuit_name, out_dir / "transient.png")
-            elif "dc" in fname:
-                sw = parsed["sweep"]
-                sigs = {f"v{i}": v for i, (k, v) in enumerate(parsed.items()) if k != "sweep"}
-                CircuitPlotter.plot_dc_sweep(sw, sigs, circuit_name, out_dir / "dc_sweep.png")
 
     return report["passed"]
 
@@ -102,17 +93,12 @@ def main():
     parser = argparse.ArgumentParser(description="ngspice-mac-lab-kit CLI")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
-    # list
     subparsers.add_parser("list", help="List all available benchmark circuits")
 
-    # run
     run_parser = subparsers.add_parser("run", help="Run a specific circuit simulation")
     run_parser.add_argument("circuit", choices=CIRCUITS)
 
-    # run-all
     subparsers.add_parser("run-all", help="Run all benchmark circuits and verify specs")
-
-    # doctor
     subparsers.add_parser("doctor", help="Check system dependencies (ngspice, python, numpy, matplotlib)")
 
     args = parser.parse_args()
@@ -133,7 +119,6 @@ def main():
         sys.exit(0 if all_passed else 1)
     elif args.command == "doctor":
         print("Running system doctor check...")
-        # Check ngspice
         import subprocess
         try:
             r = subprocess.run(["ngspice", "-v"], capture_output=True, text=True)

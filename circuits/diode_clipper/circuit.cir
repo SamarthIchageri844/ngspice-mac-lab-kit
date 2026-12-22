@@ -5,6 +5,6 @@ D1 0 out dmodel
 .model dmodel d is=1e-15 n=1
 .control
 tran 1us 2ms
-wrdata clipper_tran.txt v(out) v(in)
+wrdata clipper_tran.txt v(out)
 .endc
 .end

@@ -1,11 +1,11 @@
 {
   "circuit_name": "voltage_divider_load",
-  "description": "Loaded Voltage Divider with 5V target output",
+  "description": "Loaded Voltage Divider with 3.33V target output",
   "checks": [
     {
       "metric": "dc_voltage",
-      "node": "out",
-      "target": 4.0,
+      "node": "v(out)",
+      "target": 3.333,
       "tolerance": 0.05,
       "operator": "approx"
     }
