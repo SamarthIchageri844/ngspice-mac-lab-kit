@@ -132,9 +132,9 @@ def main():
         print("Running system doctor check...")
         import subprocess
         try:
-            r = subprocess.run(["ngspice", "-v"], capture_output=True, text=True)
+            r = subprocess.run(["ngspice", "-v"], check=False, capture_output=True, text=True)
             print(f"[OK] ngspice found: {r.stdout.splitlines()[0] if r.stdout else 'available'}")
-        except Exception:
+        except (OSError, subprocess.SubprocessError):
             print("[FAIL] ngspice not found in PATH.")
         print(f"[OK] Python version: {sys.version.split()[0]}")
         print(f"[OK] NumPy version: {np.__version__}")

@@ -11,7 +11,6 @@ CIRCUITS_DIR = Path("circuits")
 
 @app.get("/", response_class=HTMLResponse)
 def index():
-    circuits = [p.name for p in CIRCUITS_DIR.iterdir() if p.is_dir()]
     html = """
     <!DOCTYPE html>
     <html lang="en">

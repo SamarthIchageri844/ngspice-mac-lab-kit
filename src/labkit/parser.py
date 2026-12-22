@@ -57,10 +57,9 @@ class NgspiceParser:
     def extract_operating_point(stdout: str) -> dict[str, float]:
         """Extracts operating point node voltages and branch currents from ngspice stdout."""
         op_data = {}
-        in_op = False
         for line in stdout.splitlines():
             if "Operating Point" in line or "device" in line.lower() and "model" in line.lower():
-                in_op = True
+                pass
             # Match lines like "v(out) = 5.00000e+00" or "v1#branch = -1.20000e-03"
             if "=" in line:
                 parts = line.split("=")

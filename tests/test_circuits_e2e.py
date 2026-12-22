@@ -9,7 +9,7 @@ def check_ngspice_available():
     try:
         subprocess.run(["ngspice", "-v"], capture_output=True, check=True)
         return True
-    except Exception:
+    except (OSError, subprocess.SubprocessError):
         return False
 
 @pytest.mark.skipif(not check_ngspice_available(), reason="ngspice not installed in environment")

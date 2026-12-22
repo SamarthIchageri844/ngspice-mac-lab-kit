@@ -29,6 +29,7 @@ class NgspiceRunner:
                 result = subprocess.run(
                     cmd,
                     cwd=tmpdir,
+                check=False,
                     capture_output=True,
                     text=True,
                     timeout=self.timeout_sec,
@@ -41,11 +42,9 @@ class NgspiceRunner:
                     if f.name != f"{circuit_name}.cir" and f.is_file():
                         try:
                             artifacts[f.name] = f.read_text(encoding="utf-8", errors="ignore")
-                        except Exception:
-                            pass
+                        except OSError:
 
-                success = (result.returncode == 0) and ("error" not in result.stderr.lower() or "warning" in result.stderr.lower())
-                # Some ngspice runs succeed with returncode 0 even if minor warnings occur
+                            continue
 
                 return {
                     "success": result.returncode == 0,
@@ -64,7 +63,7 @@ class NgspiceRunner:
                     "artifacts": {},
                     "tmpdir": tmpdir
                 }
-            except Exception as e:
+            except (OSError, subprocess.SubprocessError) as e:
                 return {
                     "success": False,
                     "returncode": -1,

@@ -16,7 +16,7 @@ class CircuitPlotter:
         mag_db = 20 * np.log10(np.maximum(np.abs(transfer_func), 1e-15))
         phase_deg = np.angle(transfer_func, deg=True)
 
-        fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(8, 6), sharex=True)
+        _fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(8, 6), sharex=True)
 
         ax1.semilogx(freqs, mag_db, color='#1f77b4', lw=2)
         ax1.set_ylabel('Magnitude (dB)', fontsize=11, fontweight='bold')
@@ -36,7 +36,7 @@ class CircuitPlotter:
     @staticmethod
     def plot_transient(time: np.ndarray, signals: dict[str, np.ndarray], title: str, output_path: Path):
         """Generates a clean transient waveform plot."""
-        fig, ax = plt.subplots(figsize=(8, 4.5))
+        _fig, ax = plt.subplots(figsize=(8, 4.5))
 
         for name, sig in signals.items():
             ax.plot(time * 1e3, sig, label=name, lw=1.8)
@@ -55,7 +55,7 @@ class CircuitPlotter:
     @staticmethod
     def plot_dc_sweep(sweep_var: np.ndarray, signals: dict[str, np.ndarray], title: str, output_path: Path):
         """Generates a DC sweep response plot."""
-        fig, ax = plt.subplots(figsize=(8, 4.5))
+        _fig, ax = plt.subplots(figsize=(8, 4.5))
 
         for name, sig in signals.items():
             ax.plot(sweep_var, sig, label=name, lw=2)
